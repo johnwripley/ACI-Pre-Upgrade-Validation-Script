@@ -1,0 +1,75 @@
+# ACI Fabric Orchestrator Configuration
+# Configuration file for managing multiple ACI fabrics
+
+# GetPASS Configuration
+getpass:
+  # GetPASS server endpoint (if using GetPASS API)
+  # Leave empty if using local GetPASS command-line tool
+  server_url: ""
+  # GetPASS account/application name
+  account: "aci-orchestrator"
+  # Timeout for credential retrieval (seconds)
+  timeout: 30
+
+# APIC Configuration
+apics:
+  # List of APIC hostnames or IP addresses
+  # Format: hostname or ip:port (port defaults to 22 if not specified)
+  - hostname: "apic1.example.com"
+    friendly_name: "Production Fabric 1"
+    target_version: ""  # Optional: specify target version for this fabric
+    enabled: true
+  - hostname: "apic2.example.com"
+    friendly_name: "Production Fabric 2"
+    target_version: ""
+    enabled: true
+  # Add up to 100 APICs here
+  # Example:
+  # - hostname: "10.1.1.1"
+  #   friendly_name: "Test Fabric"
+  #   target_version: "6.2(1a)"
+  #   enabled: true
+
+# Script Configuration
+script:
+  # Local path to the validation script (relative to config file or absolute)
+  local_path: "../aci-preupgrade-validation-script.py"
+  # Remote path on APIC where script will be copied
+  remote_path: "/data/techsupport/aci-preupgrade-validation-script.py"
+  # Python interpreter to use on APIC (usually python or python3)
+  python_interpreter: "python"
+  # Additional script arguments (e.g., ["--api-only"] for API-only checks)
+  additional_args: []
+
+# Execution Configuration
+execution:
+  # Maximum number of parallel executions
+  max_parallel: 10
+  # Timeout for script execution per fabric (seconds)
+  execution_timeout: 3600  # 1 hour
+  # Retry failed executions
+  retry_failed: true
+  # Number of retry attempts
+  retry_attempts: 2
+
+# Results Configuration
+results:
+  # Directory to store collected results
+  results_dir: "./orchestrator_results"
+  # Keep raw output files
+  keep_raw_outputs: true
+  # Archive old results after N days (0 to disable)
+  archive_after_days: 30
+
+# Dashboard Configuration
+dashboard:
+  # Port for the web dashboard
+  port: 8080
+  # Host to bind to (0.0.0.0 for all interfaces)
+  host: "0.0.0.0"
+  # Enable authentication (basic HTTP auth)
+  enable_auth: false
+  # Username for dashboard access (if enable_auth is true)
+  username: "admin"
+  # Password for dashboard access (if enable_auth is true)
+  password: "changeme"
